@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  tipo: MyString
+  concepto: MyString
+  monto: 1
+  fecha: 2026-12-01
+
+two:
+  tipo: MyString
+  concepto: MyString
+  monto: 1
+  fecha: 2026-12-01
