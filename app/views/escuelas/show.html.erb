@@ -8,3 +8,15 @@
 <%= link_to "Editar", edit_escuela_path(@escuela)%>
 <%= button_to "Borrar", escuela_path(@escuela), method: :delete,
   form: {data: {turbo_confirm: "Estas seguro de que quieres eliminar esta escuela?"}}%>
+<hr>
+<h2>Movimientos de esta escuela</h2>
+<%if @escuela.movimientos.empty?%>
+<h3>Esta escuela no tiene Movimientos</h3>
+<%else%>
+<h3>Total de movimientos escolares: <%= @escuela.movimientos.count%></h3>
+<% @escuela.movimientos.each do |m|%>
+  <div>
+    <p><%= m.tipo %> - <%= m.concepto%> - $<%= m.monto %></p>
+  </div>
+<%end%>
+<%end%>

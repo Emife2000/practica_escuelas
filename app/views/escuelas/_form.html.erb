@@ -1,0 +1,17 @@
+<% if escuela.errors.any?%>
+  <div class="errores">
+    <p>No se pudo guardar la escuela</p>
+    <ul>
+      <% escuela.errors.full_messages.each do |error|%>
+        <li><%= error %></li>
+      <%end%>
+    </ul>
+  </div>
+<%end%>
+<%= form_with model: escuela do |f|%>
+  <%= f.label :cct, "Ingresa el CCT Escolar:"%>
+  <%= f.text_field :cct, placeholder: "06EPR0123X"%>
+  <%= f.label :nombre, "Ingresa el nombre del Plantel:"%>
+  <%= f.text_field :nombre%>
+  <%= f.submit%>
+<%end%>

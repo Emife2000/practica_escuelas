@@ -7,10 +7,11 @@
 <%else%>
 <%@movimientos.each do |m|%>
   <div>                          <%# UNA caja por movimiento... %>
-    <p><%= m.tipo %></p>         <%# ...con sus 4 datos adentro %>
-    <p><%= m.concepto %></p>
-    <p><%= m.monto %></p>
-    <p><%= m.fecha %></p>
+    <h2>De la escuela: -<%= m.escuela.nombre %></h2>
+    <h3>Concepto: - <%= m.concepto %></h3>
+    <h4>Tipo: - <%= m.tipo %></h4>         <%# ...con sus 4 datos adentro %>
+    <p>Monto: - $<%= m.monto %></p>
+    <p>Fecha: - <%= m.fecha %></p>
     <%= button_to "Borrar", movimientos_path, method: :delete,
      form: { data: {turbo_confirm: "Seguro que quieres borrarlo?"}}%>
     <%=link_to "Ver detalle", movimiento_path(m)%>

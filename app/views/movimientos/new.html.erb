@@ -1,22 +1,2 @@
-<% if @movimiento.errors.any? %>
-<div class="errores">
-    <p>No se pudo guardar el movimiento</p>
-    <ul>
-        <% @movimiento.errors.full_messages.each do |error|%>
-        <li><%= error %></li>
-        <%end%>
-    </ul>
-</div>
-<%end%>
-
-<%= form_with model: @movimiento do |f| %>
-<%= f.label :tipo, "Ingreso o Egreso"%>
-<%= f.text_field :tipo, placeholder: "Ingreso"%>
-<%= f.label :concepto, "Tu concepto"%>
-<%= f.text_field :concepto, placeholder: "Pago de luz"%>
-<%= f.label :monto, "El monto"%>
-<%= f.number_field :monto%>
-<%= f.label :fecha, "La fecha"%>
-<%= f.date_field :fecha%>
-<%= f.submit "Enviar movimiento"%>
-<%end%>
+<h1>Crear un nuevo movimiento</h1>
+<%= render "form", escuela: @escuela%>
