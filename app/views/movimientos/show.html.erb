@@ -1,0 +1,11 @@
+<h1><%= @movimiento.concepto %></h1>   <%# con @, porque viene del controlador %>
+<p>Tipo: <%= @movimiento.tipo %></p>
+<p>Concepto: <%=@movimiento.concepto%></p>
+<p>Monto: $<%=@movimiento.monto%></p>
+<p>Fecha: <%=@movimiento.fecha%></p>
+<p>Se registro en: <%=@movimiento.created_at%></p>
+
+<%=link_to "Regresar a la lista", movimientos_path%>
+<%= link_to "Editar", edit_movimiento_path(@movimiento)%>
+<%= button_to "Borrar", movimiento_path(@movimiento), method: :delete,
+    form: {data: {turbo_confirm: "Seguro que quieres borrarlo?"}}%>

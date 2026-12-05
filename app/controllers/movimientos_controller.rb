@@ -2,6 +2,29 @@ class MovimientosController < ApplicationController
     def index
         @movimientos = Movimiento.all
     end
+
+    def show
+        @movimiento = Movimiento.find(params[:id])
+    end
+
+    def edit
+        @movimiento = Movimiento.find(params[:id])
+    end
+
+    def update
+        @movimiento = Movimiento.find(params[:id])
+        if @movimiento.update(movimiento_params)
+            redirect_to movimiento_path(@movimiento), notice: "Movimiento actualizado"
+        else
+            render :edit, status: :unprocessable_entity
+        end
+    end
+
+    def destroy
+        @movimiento = Movimiento.find(params[:id])
+        @movimiento.destroy
+        redirect_to movimientos_path, notice: "Movimiento borrado", status: :see_other
+    end
     def new
         @movimiento = Movimiento.new
     end

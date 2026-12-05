@@ -10,7 +10,14 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_02_002434) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_05_161821) do
+  create_table "escuelas", force: :cascade do |t|
+    t.string "cct"
+    t.string "nombre"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "movimientos", force: :cascade do |t|
     t.string "tipo"
     t.string "concepto"

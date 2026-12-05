@@ -11,6 +11,10 @@
     <p><%= m.concepto %></p>
     <p><%= m.monto %></p>
     <p><%= m.fecha %></p>
+    <%= button_to "Borrar", movimientos_path, method: :delete,
+     form: { data: {turbo_confirm: "Seguro que quieres borrarlo?"}}%>
+    <%=link_to "Ver detalle", movimiento_path(m)%>
+    <%= link_to "Editar", edit_movimiento_path(m)%>
   </div>
 <%end%>
 <%end%>

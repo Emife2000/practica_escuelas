@@ -1,0 +1,9 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  cct: MyString
+  nombre: MyString
+
+two:
+  cct: MyString
+  nombre: MyString
