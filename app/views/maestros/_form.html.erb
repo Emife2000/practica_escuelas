@@ -1,0 +1,20 @@
+<% if maestro.errors.any?%>
+  <div class="errores">
+    <p>No se pudo registrar al maestro</p>
+    <ul>
+      <% maestro.errors.full_messages.each do |error|%>
+        <li><%= error %></li>
+      <% end %>
+    </ul>
+  </div>
+<%end%>
+
+<%= form_with model: maestro do |m|%>
+<%= m.label :nombre, "Nombre del maestro"%>
+<%= m.text_field :nombre%>
+<%= m.label :materia, "Materia del maestro"%>
+<%= m.text_field :materia%>
+<%= m.label :escuela_id, "Escuela"%>
+<%= m.collection_select :escuela_id, Escuela.all, :id, :nombre, prompt: "Escoge una escuela"%>
+<%= m.submit%>
+<%end%>

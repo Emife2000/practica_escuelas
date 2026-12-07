@@ -1,0 +1,12 @@
+<h2>Lista de maestros</h2>
+<%= link_to "Registra un nuevo maestro", new_maestro_path%>
+<hr>
+<% @maestros.each do |m|%>
+<div>
+<h3>Nombre: --<%= m.nombre%></h3>
+<h4>Materia: --<%= m.materia%></h4>
+<h4>Escuela: --<%= m.escuela.nombre%></h4>
+<%= link_to "Ver detalles", maestro_path(m)%>    
+</div>
+
+<%end%>    

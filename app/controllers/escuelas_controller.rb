@@ -42,6 +42,6 @@ class EscuelasController < ApplicationController
   private
 
   def escuela_params
-    params.require(:escuela).permit(:cct, :nombre)
+    params.require(:escuela).permit(:cct, :nombre, :escuela_id)
   end
 end

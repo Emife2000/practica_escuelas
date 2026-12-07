@@ -1,0 +1,10 @@
+<h2>Detalles del maestro</h2>
+<hr>
+    <h3>Nombre: --<%= @maestro.nombre %></h3>
+    <h4>Materia: --<%= @maestro.materia %></h4>
+    <h4>Escuela: --<%= @maestro.escuela.nombre %></h4>
+
+    <%= link_to "Volver", maestros_path%>
+    <%= link_to "Editar", edit_maestro_path(@maestro)%>
+    <%= button_to "Borrar maestro", maestros_path, method: :delete,
+   form: {data: {turbo_confirm: "Seguro que quieres eliminar al maestro?"}}%>

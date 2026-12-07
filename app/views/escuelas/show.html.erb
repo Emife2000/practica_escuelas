@@ -11,12 +11,24 @@
 <hr>
 <h2>Movimientos de esta escuela</h2>
 <%if @escuela.movimientos.empty?%>
-<h3>Esta escuela no tiene Movimientos</h3>
+  <h3>Esta escuela no tiene Movimientos</h3>
 <%else%>
-<h3>Total de movimientos escolares: <%= @escuela.movimientos.count%></h3>
-<% @escuela.movimientos.each do |m|%>
-  <div>
-    <p><%= m.tipo %> - <%= m.concepto%> - $<%= m.monto %></p>
-  </div>
+  <h3>Total de movimientos escolares: <%= @escuela.movimientos.count%></h3>
+  <% @escuela.movimientos.each do |m|%>
+    <div>
+      <p><%= m.tipo %> - <%= m.concepto%> - $<%= m.monto %></p>
+    </div>
+  <%end%>
 <%end%>
+<hr>
+<h2>Maestros de esta escuela</h2>
+<% if @escuela.maestros.empty?%>
+  <h3>Esta escuela no tiene maestros registrados</h3>
+<%else%>
+  <h3>Total de maestros escolares: <%= @escuela.maestros.count%></h3>
+  <% @escuela.maestros.each do |m|%>
+    <div>
+      <p> <%= m.nombre%> -- <%= m.materia%></p>
+    </div>
+  <%end%>
 <%end%>

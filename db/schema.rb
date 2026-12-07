@@ -10,12 +10,21 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_05_205340) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_07_213930) do
   create_table "escuelas", force: :cascade do |t|
     t.string "cct"
     t.string "nombre"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "maestros", force: :cascade do |t|
+    t.string "nombre"
+    t.string "materia"
+    t.integer "escuela_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["escuela_id"], name: "index_maestros_on_escuela_id"
   end
 
   create_table "movimientos", force: :cascade do |t|
@@ -29,5 +38,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_05_205340) do
     t.index ["escuela_id"], name: "index_movimientos_on_escuela_id"
   end
 
+  add_foreign_key "maestros", "escuelas"
   add_foreign_key "movimientos", "escuelas"
 end

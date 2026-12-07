@@ -4,4 +4,5 @@ Rails.application.routes.draw do
 
   resources :movimientos
   resources :escuelas
+  resources :maestros
 end

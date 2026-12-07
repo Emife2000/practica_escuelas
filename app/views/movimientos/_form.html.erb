@@ -11,9 +11,11 @@
 
 <%= form_with model: movimiento do |f| %>
 <%= f.label :tipo, "Ingreso o Egreso"%>
-<%= f.text_field :tipo, placeholder: "Ingreso"%>
+<%= f.select :tipo, ["Ingreso", "Egreso"], prompt: "Escoge el tipo" %>
 <%= f.label :concepto, "Tu concepto"%>
 <%= f.text_field :concepto, placeholder: "Pago de luz"%>
+<%= f.label :escuela_id, "Escuela"%>
+<%= f.collection_select :escuela_id, Escuela.all, :id, :nombre, prompt: "Escoge una escuela" %>
 <%= f.label :monto, "El monto"%>
 <%= f.number_field :monto%>
 <%= f.label :fecha, "La fecha"%>
