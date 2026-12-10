@@ -1,6 +1,11 @@
 class MovimientosController < ApplicationController
     def index
-        @movimientos = Movimiento.all
+        @movimientos = Movimiento.order(fecha: :desc)
+
+        if params[:mes].present?
+            mes = Date.new(Date.today.year, params[:mes].to_i, 1)
+            @movimientos = @movimientos.where(fecha: mes.all_month)
+        end
     end
 
     def show

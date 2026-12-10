@@ -1,21 +1,23 @@
 <h1>Movimientos</h1>
-
 <%=link_to "Nuevo movimiento", new_movimiento_path%>
-
+<%= link_to "Todos", movimientos_path%>
+<%= link_to "Noviembre", movimientos_path(mes: 11)%>
+<%= link_to "Diciembre", movimientos_path(mes: 12)%>
 <% if @movimientos.empty? %>
- <p>Todavia no hay movimientos</p>
+  <p>Todavia no hay movimientos</p>
 <%else%>
-<%@movimientos.each do |m|%>
-  <div>                          <%# UNA caja por movimiento... %>
-    <h2>De la escuela: -<%= m.escuela.nombre %></h2>
-    <h3>Concepto: - <%= m.concepto %></h3>
-    <h4>Tipo: - <%= m.tipo %></h4>         <%# ...con sus 4 datos adentro %>
-    <p>Monto: - $<%= m.monto %></p>
-    <p>Fecha: - <%= m.fecha %></p>
-    <%= button_to "Borrar", movimientos_path, method: :delete,
+  <%@movimientos.each do |m|%>
+    <div>                          <%# UNA caja por movimiento... %>
+      <h2>De la escuela: -<%= m.escuela.nombre %></h2>
+      <h3>Concepto: - <%= m.concepto %></h3>
+      <h4>Tipo: - <%= m.tipo %></h4>
+      <%# ...con sus 4 datos adentro %>
+      <p>Monto: - $<%= m.monto %></p>
+      <p>Fecha: - <%= m.fecha %></p>
+      <%= button_to "Borrar", movimiento_path(m), method: :delete,
      form: { data: {turbo_confirm: "Seguro que quieres borrarlo?"}}%>
-    <%=link_to "Ver detalle", movimiento_path(m)%>
-    <%= link_to "Editar", edit_movimiento_path(m)%>
-  </div>
-<%end%>
+      <%=link_to "Ver detalle", movimiento_path(m)%>
+      <%= link_to "Editar", edit_movimiento_path(m)%>
+    </div>
+  <%end%>
 <%end%>

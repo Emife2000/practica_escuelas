@@ -1,15 +1,25 @@
-<h2>Escuelas</h2>
-<% if @escuelas.empty?%>
-  <h3>Aun no hay escuelas registradas</h3>
-<%else%>
-  <% @escuelas.each do |e|%>
-    <div>
-      <h3><%= e.nombre%></h3>
-      <h4><%= e.cct%></h4>
-      <%= link_to "Ver detalles", escuela_path(e)%>
-    </div>
-  <%end%>
-<%end%>
-<hr>
-<%= link_to "Registrar nueva escuela", new_escuela_path%>
-
+<div class="titulos">
+  <h2 class="titulo">Escuelas</h2>
+  <%= link_to "+ Nueva escuela", new_escuela_path , class: "boton"%>       <%# el link lo subí, para que esté arriba como en la imagen %>
+</div>
+<% if @escuelas.empty? %>
+  <h3>Aún no hay escuelas registradas</h3>
+<% else %>
+  <div class="escuelas">                                 <%# NUEVO: la caja grande del grid, afuera del each %>
+    <% @escuelas.each do |e| %>
+      <div class="tarjeta">                              <%# NUEVO: la clase tarjeta %>
+        <h3 class="nombre"><%= e.nombre %></h3>
+        <h4><%= e.cct %></h4>
+        <h4 class="saldo_texto">Saldo</h4>
+        <% if e.saldo < 0%>
+        <h3 class="saldo_1"><%= number_to_currency(e.saldo)%></h3>
+        <%else%>
+        <h3 class="saldo"><%= number_to_currency(e.saldo) %></h3>
+        <%end%>
+        <%# NUEVO: el saldo de cada escuela %>
+        <%= link_to "Ver detalles", escuela_path(e), class: "detalle" %>
+      </div>
+    <% end %>
+  </div>
+                                                 <%# cierra la caja grande %>
+<% end %>

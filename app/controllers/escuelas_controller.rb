@@ -18,6 +18,16 @@ class EscuelasController < ApplicationController
 
   def show
     @escuela = Escuela.find(params[:id])
+    @movimientos = @escuela.movimientos
+
+    if params[:mes].present?
+      mes = Date.new(Date.today.year, params[:mes].to_i, 1)
+      @movimientos = @movimientos.where(fecha: mes.all_month)
+    end
+
+    @ingresos = @movimientos.where(tipo: "Ingreso").sum(:monto)
+    @egresos = @movimientos.where(tipo: "Egreso").sum(:monto)
+    @saldo = @ingresos - @egresos
   end
 
   def edit
@@ -34,9 +44,12 @@ class EscuelasController < ApplicationController
   end
 
   def destroy
-    @escuela = Escuela.find(params[:id])
-    @escuela.destroy
-    redirect_to escuelas_path, notice: "Escuela eliminada", status: :see_other
+  @escuela = Escuela.find(params[:id])
+  if @escuela.destroy                    # true si se borró; false si tenía movimientos
+    redirect_to escuelas_path, notice: "Escuela borrada", status: :see_other
+  else
+    redirect_to escuela_path(@escuela), alert: "No se puede borrar: la escuela tiene movimientos", status: :see_other
+  end
   end
 
   private

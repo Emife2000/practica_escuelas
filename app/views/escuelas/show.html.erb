@@ -32,3 +32,15 @@
     </div>
   <%end%>
 <%end%>
+<hr>
+<%= link_to "Crear un nuevo movimiento", new_movimiento_path%>
+<%= link_to "Todo", escuela_path(@escuela)%>
+<%= link_to "Noviembre", escuela_path(@escuela, mes: 11)%>
+<%= link_to "Diciembre", escuela_path(@escuela, mes:12)%>
+<h3>Resumen financiero</h3>
+<p>Ingresos: $<%= @ingresos %></p>
+<p>Egresos: $<%= @egresos %></p>
+<p>Saldo: <%= number_to_currency(@saldo) %></p>   <%# el saldo siempre se muestra %>
+<% if @saldo < 0 %>                               <%# el aviso, solo si es negativo %>
+  <p>⚠️ Esta escuela gastó más de lo que tiene</p>
+<% end %>

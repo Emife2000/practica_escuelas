@@ -1,10 +1,152 @@
-/*
- * This is a manifest file that'll be compiled into application.css.
- *
- * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
- * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
- * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
- * depending on specificity.
- *
- * Consider organizing styles into separate files for maintainability.
- */
+:root {
+  --azul-oscuro: #1E3A5F;   /* el header y los títulos */
+  --azul: #2F80ED;          /* botones y links */
+  --fondo: #F4F6FA;         /* el fondo de la página, un gris azulado muy clarito */
+  --blanco: #FFFFFF;        /* las tarjetas y el texto del header */
+  --borde: #DDE3EC;         /* el borde de las tarjetas */
+  --texto-suave: #6B7A90;   /* textos secundarios, como el CCT */
+  --verde: #1E8E5A;         /* saldo positivo e ingresos */
+  --rojo: #D64545;          /* saldo negativo y egresos */
+  --rojo-claro: #F9D6D6;    /* el fondo de la caja de errores */
+  --rojo-oscuro: #8B1E1E;   /* el texto de los errores (oscuro, para que se lea bien) */
+  --verde-claro: #E6F4EC;   /* fondo del aviso de éxito */
+  --verde-oscuro: #14532D;  /* texto del aviso de éxito */
+}
+
+/* Fondo y letra de todas las páginas */
+body {
+    background-color: var(--fondo);
+    color: var(--color-oscuro);
+    font-family: Arial, sans-serif;
+    padding: 0;
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+}
+
+a {
+    text-decoration: none;
+}
+
+.header {
+  display: flex;                    /* acomoda a los hijos en una fila */
+  justify-content: space-between;   /* uno pegado a la izquierda, el otro a la derecha */
+  align-items: center;              /* centrados de arriba a abajo */
+  gap: 1rem;                        /* espacio entre los hijos */
+  background-color: var(--azul-oscuro);
+  padding: 0.5rem;
+}
+
+.div_logo{
+    margin: 1rem;
+}
+
+.logo{
+    font-weight: 600;
+    color: var(--blanco);
+    font-size: 1.2rem;
+}
+
+.nav{
+    display: flex;
+    gap: 1.5rem;
+}
+
+.link{
+    color: var(--blanco);
+}
+
+.link_1{
+    color: var(--texto-suave);
+}
+
+.escuelas {
+  display: grid;                                               /* 1. "acomoda a mis hijos en cuadrícula" */
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* 2. cuántas columnas */
+  gap: 16px;                                                   /* 3. espacio entre tarjetas */
+}
+
+.tarjeta{
+    background-color: var(--blanco);
+    padding: 1rem;
+    border: 2px solid var(--texto-suave);
+    border-radius: 1rem;
+}
+
+.contenido {
+  width: 100%;         /* NUEVO: "ocupa todo el ancho que puedas"... */
+  max-width: 1200px;   /* ...pero nunca más de 1100px */
+  margin: 0 auto;
+  padding: 2rem;
+  box-sizing: border-box;  /* NUEVO: que el padding cuente DENTRO de esos 1100px, no se sume aparte */
+}
+
+.titulos{
+    display: flex;
+    padding: 1rem;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.titulo{
+    color: var(--azul-oscuro);
+    font-weight: 600;
+}
+
+.boton{
+    background-color: var(--azul);
+    color: var(--blanco);
+    padding: 0.8rem;
+    border-radius: 0.8rem;
+}
+
+.detalle{
+    color: var(--azul);
+}
+
+.saldo{
+    color: var(--verde);
+    margin-top: 8px;
+}
+
+.saldo_1{
+    color:var(--rojo);
+    margin-top: 8px;
+}
+
+.tarjeta h4{
+    color: var(--texto-suave);
+}
+
+.saldo_texto{
+    margin-bottom: 0;
+}
+
+.nombre{
+    color: var(--azul-oscuro)
+}
+
+.avisos {
+  position: fixed;             /* flota: ya no empuja el contenido, y se queda en su lugar aunque bajes */
+  top: 80px;                   /* qué tan abajo del borde de arriba: un poco más que la altura de tu header */
+  right: 24px;                   /* empieza a la mitad de la pantalla... */
+  z-index: 10;                 /* "ponte encima de todo lo demás" (más alto = más arriba) */
+}
+
+.aviso{
+    background-color: var(--rojo-claro);
+    border: 1px solid var(--verde-oscuro);
+    border-radius: 10px;
+    padding: 10px;
+    color: var(--verde-oscuro);
+}
+
+.alerta{
+    background-color: var(--rojo-claro);
+    border: 1px solid var(--rojo-oscuro);
+    border-radius: 10px;
+    padding: 10px;
+    color: var(--rojo-oscuro);
+    width: 100%;
+}
