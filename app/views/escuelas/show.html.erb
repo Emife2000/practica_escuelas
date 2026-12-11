@@ -60,6 +60,7 @@
                 <%= number_to_currency(m.monto) %>         <%# verde si es ingreso, rojo si es egreso %>
               </span>
             </p>
+            <%= link_to "Editar", edit_movimiento_path(m), class: "edit"%>
             <%= button_to "Borrar", movimiento_path(m), method: :delete, class: "delete",
                   form: { data: { turbo_confirm: "¿Seguro que quieres borrar este movimiento?" } } %>
           </div>

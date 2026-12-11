@@ -1,16 +1,28 @@
 :root {
-  --azul-oscuro: #1E3A5F;   /* el header y los títulos */
-  --azul: #2F80ED;          /* botones y links */
-  --fondo: #F4F6FA;         /* el fondo de la página, un gris azulado muy clarito */
-  --blanco: #FFFFFF;        /* las tarjetas y el texto del header */
-  --borde: #DDE3EC;         /* el borde de las tarjetas */
-  --texto-suave: #6B7A90;   /* textos secundarios, como el CCT */
-  --verde: #1E8E5A;         /* saldo positivo e ingresos */
-  --rojo: #D64545;          /* saldo negativo y egresos */
-  --rojo-claro: #F9D6D6;    /* el fondo de la caja de errores */
-  --rojo-oscuro: #8B1E1E;   /* el texto de los errores (oscuro, para que se lea bien) */
-  --verde-claro: #E6F4EC;   /* fondo del aviso de éxito */
-  --verde-oscuro: #14532D;  /* texto del aviso de éxito */
+    --azul-oscuro: #1E3A5F;
+    /* el header y los títulos */
+    --azul: #2F80ED;
+    /* botones y links */
+    --fondo: #F4F6FA;
+    /* el fondo de la página, un gris azulado muy clarito */
+    --blanco: #FFFFFF;
+    /* las tarjetas y el texto del header */
+    --borde: #DDE3EC;
+    /* el borde de las tarjetas */
+    --texto-suave: #6B7A90;
+    /* textos secundarios, como el CCT */
+    --verde: #1E8E5A;
+    /* saldo positivo e ingresos */
+    --rojo: #D64545;
+    /* saldo negativo y egresos */
+    --rojo-claro: #F9D6D6;
+    /* el fondo de la caja de errores */
+    --rojo-oscuro: #8B1E1E;
+    /* el texto de los errores (oscuro, para que se lea bien) */
+    --verde-claro: #E6F4EC;
+    /* fondo del aviso de éxito */
+    --verde-oscuro: #14532D;
+    /* texto del aviso de éxito */
 }
 
 /* Fondo y letra de todas las páginas */
@@ -29,55 +41,76 @@ a {
     text-decoration: none;
 }
 
-.linea{
+.errores{
+    background-color: var(--rojo-claro);
+    border: 1px solid var(--rojo-oscuro);
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.erorres-titulo{
+    font-size: 16px;
+    font-weight: 500;
+    margin:  0 0 6px;
+}
+
+.linea {
     border: 1px solid var(--texto-suave);
     border-bottom: none;
     margin: 0;
 }
 
-.linea:last-child{
+.linea:last-child {
     border: none;
 }
 
 .header {
-  display: flex;                    /* acomoda a los hijos en una fila */
-  justify-content: space-between;   /* uno pegado a la izquierda, el otro a la derecha */
-  align-items: center;              /* centrados de arriba a abajo */
-  gap: 1rem;                        /* espacio entre los hijos */
-  background-color: var(--azul-oscuro);
-  padding: 0.5rem;
+    display: flex;
+    /* acomoda a los hijos en una fila */
+    justify-content: space-between;
+    /* uno pegado a la izquierda, el otro a la derecha */
+    align-items: center;
+    /* centrados de arriba a abajo */
+    gap: 1rem;
+    /* espacio entre los hijos */
+    background-color: var(--azul-oscuro);
+    padding: 0.5rem;
 }
 
-.div_logo{
+.div_logo {
     margin: 1rem;
 }
 
-.logo{
+.logo {
     font-weight: 600;
     color: var(--blanco);
     font-size: 1.2rem;
 }
 
-.nav{
+.nav {
     display: flex;
     gap: 1.5rem;
 }
 
-.link{
+.link {
     color: var(--blanco);
 }
 
-.link_1{
+.link_1 {
     color: var(--texto-suave);
 }
 
 .escuelas {
-  display: grid;                                               /* 1. "acomoda a mis hijos en cuadrícula" */
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* 2. cuántas columnas */
-  gap: 16px;                                                   /* 3. espacio entre tarjetas */
+    display: grid;
+    /* 1. "acomoda a mis hijos en cuadrícula" */
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    /* 2. cuántas columnas */
+    gap: 16px;
+    /* 3. espacio entre tarjetas */
 }
 
-.tarjeta{
+.tarjeta {
     background-color: var(--blanco);
     padding: 1rem;
     border: 2px solid var(--texto-suave);
@@ -85,66 +118,74 @@ a {
 }
 
 .contenido {
-  width: 100%;         /* NUEVO: "ocupa todo el ancho que puedas"... */
-  max-width: 1200px;   /* ...pero nunca más de 1100px */
-  margin: 0 auto;
-  padding: 2rem;
-  box-sizing: border-box;  /* NUEVO: que el padding cuente DENTRO de esos 1100px, no se sume aparte */
+    width: 100%;
+    /* NUEVO: "ocupa todo el ancho que puedas"... */
+    max-width: 1200px;
+    /* ...pero nunca más de 1100px */
+    margin: 0 auto;
+    padding: 2rem;
+    box-sizing: border-box;
+    /* NUEVO: que el padding cuente DENTRO de esos 1100px, no se sume aparte */
 }
 
-.titulos{
+.titulos {
     display: flex;
     padding: 1rem;
     justify-content: space-between;
     align-items: center;
 }
 
-.titulo{
+.titulo {
     color: var(--azul-oscuro);
     font-weight: 600;
 }
 
-.boton{
+.boton {
     background-color: var(--azul);
     color: var(--blanco);
     padding: 0.8rem;
     border-radius: 0.8rem;
+    cursor: pointer;
 }
 
-.detalle{
+.detalle {
     color: var(--azul);
 }
 
-.saldo{
+.saldo {
     color: var(--verde);
     margin-top: 8px;
 }
 
-.saldo_1{
-    color:var(--rojo);
+.saldo_1 {
+    color: var(--rojo);
     margin-top: 8px;
 }
 
-.tarjeta h4{
+.tarjeta h4 {
     color: var(--texto-suave);
 }
 
-.saldo_texto{
+.saldo_texto {
     margin-bottom: 0;
 }
 
-.nombre{
+.nombre {
     color: var(--azul-oscuro)
 }
 
 .avisos {
-  position: fixed;             /* flota: ya no empuja el contenido, y se queda en su lugar aunque bajes */
-  top: 80px;                   /* qué tan abajo del borde de arriba: un poco más que la altura de tu header */
-  right: 24px;                   /* empieza a la mitad de la pantalla... */
-  z-index: 10;                 /* "ponte encima de todo lo demás" (más alto = más arriba) */
+    position: fixed;
+    /* flota: ya no empuja el contenido, y se queda en su lugar aunque bajes */
+    top: 80px;
+    /* qué tan abajo del borde de arriba: un poco más que la altura de tu header */
+    right: 24px;
+    /* empieza a la mitad de la pantalla... */
+    z-index: 10;
+    /* "ponte encima de todo lo demás" (más alto = más arriba) */
 }
 
-.aviso{
+.aviso {
     background-color: var(--rojo-claro);
     border: 1px solid var(--verde-oscuro);
     border-radius: 10px;
@@ -152,7 +193,7 @@ a {
     color: var(--verde-oscuro);
 }
 
-.alerta{
+.alerta {
     background-color: var(--rojo-claro);
     border: 1px solid var(--rojo-oscuro);
     border-radius: 10px;
@@ -161,39 +202,39 @@ a {
     width: 100%;
 }
 
-.movimientos_escuela{
+.movimientos_escuela {
     display: flex;
     justify-content: flex-start;
     align-items: center;
     gap: 12px;
 }
 
-.back{
+.back {
     color: var(--azul);
 }
 
-.encabezado{
+.encabezado {
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
-.botones{
+.botones {
     display: flex;
 }
 
-.escuela_nombre{
+.escuela_nombre {
     color: var(--azul-oscuro);
     font-weight: 550;
     margin-bottom: 0;
 }
 
-.p_titulo{
+.p_titulo {
     color: var(--texto-suave);
     margin-top: 10px;
 }
 
-.edit{
+.edit {
     background-color: var(--blanco);
     padding: 8px 13px;
     color: var(--azul);
@@ -203,23 +244,23 @@ a {
     cursor: pointer;
 }
 
-.delete{
+.delete {
     background-color: var(--blanco);
     padding: 8px 13px;
     color: var(--rojo);
     border: 1px solid var(--rojo);
-    border-radius: 10px;   
-    font:inherit;
-    margin-right: 1rem; 
+    border-radius: 10px;
+    font: inherit;
+    margin-right: 1rem;
     cursor: pointer;
 }
 
-.fechas{
+.fechas {
     display: flex;
     align-items: center;
 }
 
-.all{
+.all {
     background-color: var(--azul-oscuro);
     border-radius: 1rem;
     padding: 8px 13px;
@@ -227,7 +268,7 @@ a {
     margin-right: 10px;
 }
 
-.mes{
+.mes {
     background-color: var(--blanco);
     color: var(--azul-oscuro);
     border: 1px solid var(--texto-suave);
@@ -236,39 +277,43 @@ a {
     margin-right: 10px;
 }
 
-.finanza_titulo{
+.finanza_titulo {
     color: var(--azul-oscuro);
     font-size: 1.2rem;
     font-weight: 400;
 }
 
 .resumen {
-  display: grid;                          /* activa la cuadrícula */
-  grid-template-columns: repeat(3, 1fr);  /* 3 columnas que miden lo mismo */
-  gap: 12px;                              /* espacio entre las tarjetitas */
-  margin-bottom: 16px;                    /* aire abajo, antes de lo que sigue */
+    display: grid;
+    /* activa la cuadrícula */
+    grid-template-columns: repeat(3, 1fr);
+    /* 3 columnas que miden lo mismo */
+    gap: 12px;
+    /* espacio entre las tarjetitas */
+    margin-bottom: 16px;
+    /* aire abajo, antes de lo que sigue */
 }
 
-.caja_cuentas{
+.caja_cuentas {
     background-color: var(--blanco);
     padding: 1.4rem 1rem;
     border: 1px solid var(--texto-suave);
     border-radius: 10px;
 }
 
-.etiqueta{
+.etiqueta {
     color: var(--texto-suave);
     margin: 0;
 }
 
-.cantidad_positiva{
+.cantidad_positiva {
     color: var(--verde);
     font-size: 1.5rem;
     margin-top: 10px;
     margin-bottom: 0;
 }
 
-.cantidad_negativa{
+.cantidad_negativa {
     color: var(--rojo);
     font-size: 1.5rem;
     margin-top: 10px;
@@ -276,57 +321,150 @@ a {
 }
 
 .columnas {
-  display: grid;
-  grid-template-columns: 2fr 1fr;   /* movimientos mide el DOBLE que maestros */
-  gap: 16px;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    /* movimientos mide el DOBLE que maestros */
+    gap: 16px;
 }
 
 .titulo-seccion {
-  display: flex;
-  justify-content: space-between;   /* título a la izquierda, botón a la derecha */
-  align-items: center;
+    display: flex;
+    justify-content: space-between;
+    /* título a la izquierda, botón a la derecha */
+    align-items: center;
 }
 
-.movimientos_titulo{
+.movimientos_titulo {
     color: var(--azul-oscuro);
 }
 
 .contador {
-  font-size: 13px;            /* más chiquito que el título */
-  font-weight: 400;           /* sin negritas (el h3 trae negritas de fábrica) */
-  color: var(--texto-suave);  /* gris */
+    font-size: 13px;
+    /* más chiquito que el título */
+    font-weight: 400;
+    /* sin negritas (el h3 trae negritas de fábrica) */
+    color: var(--texto-suave);
+    /* gris */
 }
 
-.lista{
+.lista {
     background-color: var(--blanco);
     border: 1px solid var(--texto-suave);
     border-radius: 5px;
     padding: 8px 1rem;
 }
 
-.descripcion{
+.descripcion {
     margin: 1rem 0;
 }
 
-.positivo{
+.positivo {
     color: var(--verde);
 }
 
-.negativo{
+.negativo {
     color: var(--rojo);
 }
 
-.descripcion{
+.descripcion {
     color: var(--azul-oscuro);
 }
 
-.nombre_maestro{
+.nombre_maestro {
     color: var(--azul-oscuro);
     margin-bottom: 7px;
     margin-top: 7px;
 }
 
-.vacio{
+.vacio {
     font-size: 1.2rem;
     color: var(--azul-oscuro);
 }
+
+.campo input,
+.campo select,
+.campo textarea {
+    /* la misma regla para los 3 tipos de campo */
+    width: 100%;
+    /* ocupa todo el ancho de su caja */
+    box-sizing: border-box;
+    /* que el padding no lo haga más ancho */
+    padding: 8px 12px;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    font: inherit;
+    /* la misma letra que el resto de la página */
+    color: var(--azul-oscuro);
+}
+
+.campo input:focus,
+.campo select:focus {
+    outline: none;
+    /* quita el borde feo que pone el navegador */
+    border-color: var(--azul);
+    /* y lo cambia por el tuyo */
+}
+
+.formulario {
+    background-color: var(--blanco);
+    border: 1px solid var(--texto-suave);
+    border-radius: 10px;
+    padding: 1.5rem 1.8rem;
+    max-width: 520px;
+    margin: 0 auto;
+    margin-top: 3.5rem;
+}
+
+.fila {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    /* 2 columnas: cada una toma la mitad (1 parte y 1 parte) */
+    gap: 12px;
+    /* espacio entre las dos */
+}
+
+.formulario h2 {
+    color: var(--azul-oscuro);
+    margin: 0;
+}
+
+.formulario p {
+    color: var(--texto-suave);
+    margin-top: 8px;
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 8px;
+    margin-top: 8px;
+    color: var(--azul-oscuro);
+    font-weight: 500;
+    font-size: 1.2rem;
+}
+
+.campo input::placeholder {
+    color: var(--texto-suave);
+}
+
+.botones-formulario {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin: 10px;
+    align-items: center;
+    margin-bottom: 0;
+}
+
+.boton-secundario {
+    background-color: var(--blanco);
+    color: var(--texto-suave);
+    border: 1px solid var(--texto-suave);
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.botones-formulario .boton{
+    font:inherit;
+    border: none;
+}
+

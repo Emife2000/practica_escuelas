@@ -44,6 +44,6 @@ class MovimientosController < ApplicationController
     end
     private
     def movimiento_params
-        params.require(:movimiento).permit(:tipo, :concepto, :monto, :fecha, :escuela_id)
+        params.require(:movimiento).permit(:tipo, :concepto, :monto, :fecha, :escuela_id, :partida)
     end
 end

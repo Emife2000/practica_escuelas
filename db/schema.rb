@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_07_213930) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_11_184617) do
   create_table "escuelas", force: :cascade do |t|
     t.string "cct"
     t.string "nombre"
@@ -30,11 +30,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_213930) do
   create_table "movimientos", force: :cascade do |t|
     t.string "tipo"
     t.string "concepto"
-    t.integer "monto"
+    t.decimal "monto", precision: 10, scale: 2
     t.date "fecha"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "escuela_id", null: false
+    t.integer "partida"
     t.index ["escuela_id"], name: "index_movimientos_on_escuela_id"
   end
 

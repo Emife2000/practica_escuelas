@@ -1,24 +1,51 @@
-<% if movimiento.errors.any? %>
-<div class="errores">
-    <p>No se pudo guardar el movimiento</p>
-    <ul>
+<%= form_with model: movimiento, class: "formulario" do |f| %>   <%# class: → la caja blanca de todo el formulario %>
+  <% if movimiento.errors.any? %>
+    <div class="errores">
+      <h3 class="errores-titulo">No se pudo guardar el movimiento</h3>
+      <ul>
         <% movimiento.errors.full_messages.each do |error|%>
-        <li><%= error %></li>
+          <li><%= error %></li>
         <%end%>
-    </ul>
-</div>
-<%end%>
-
-<%= form_with model: movimiento do |f| %>
-<%= f.label :tipo, "Ingreso o Egreso"%>
-<%= f.select :tipo, ["Ingreso", "Egreso"], prompt: "Escoge el tipo" %>
-<%= f.label :concepto, "Tu concepto"%>
-<%= f.text_field :concepto, placeholder: "Pago de luz"%>
-<%= f.label :escuela_id, "Escuela"%>
-<%= f.collection_select :escuela_id, Escuela.all, :id, :nombre, prompt: "Escoge una escuela" %>
-<%= f.label :monto, "El monto"%>
-<%= f.number_field :monto%>
-<%= f.label :fecha, "La fecha"%>
-<%= f.date_field :fecha%>
-<%= f.submit "Enviar movimiento"%>
-<%end%>
+      </ul>
+    </div>
+  <%end%>
+  <h2>Registra un movimiento</h2>
+  <p>Registra un ingreso o un gasto de la escuela</p>
+  <%# 1. La escuela, sola en su renglón %>
+  <div class="campo">
+    <%= f.label :escuela_id, "Escuela" %>
+    <%= f.collection_select :escuela_id, Escuela.all, :id, :nombre, prompt: "Escoge una escuela" %>
+  </div>
+  <%# 2. Tipo y fecha, mitad y mitad %>
+  <div class="fila">
+    <div class="campo">
+      <%= f.label :tipo, "Ingreso o egreso" %>
+      <%= f.select :tipo, ["Ingreso", "Egreso"], prompt: "Escoge el tipo" %>
+    </div>
+    <div class="campo">
+      <%= f.label :fecha, "Fecha" %>
+      <%= f.date_field :fecha %>
+    </div>
+  </div>
+  <%# 3. El concepto, solo en su renglón (es texto largo, necesita espacio) %>
+  <div class="campo">
+    <%= f.label :concepto, "Concepto" %>
+    <%= f.text_field :concepto, placeholder: "Pago de luz" %>
+  </div>
+  <%# 4. Partida y monto, mitad y mitad %>
+  <div class="fila">
+    <div class="campo">
+      <%= f.label :partida, "Partida" %>
+      <%= f.select :partida, [["50%", 50], ["30%", 30], ["20%", 20]], include_blank: "Sin partida (es ingreso)" %>
+    </div>
+    <div class="campo">
+      <%= f.label :monto, "Monto" %>
+      <%= f.number_field :monto, step: 0.01, placeholder: "0.00" %>
+    </div>
+  </div>
+  <%# 5. Los botones, a la derecha %>
+  <div class="botones-formulario">
+    <%= link_to "Cancelar", movimientos_path, class: "boton-secundario" %>
+    <%= f.submit "Guardar movimiento", class: "boton" %>
+  </div>
+<% end %>
