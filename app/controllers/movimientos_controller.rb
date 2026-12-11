@@ -27,8 +27,9 @@ class MovimientosController < ApplicationController
 
     def destroy
         @movimiento = Movimiento.find(params[:id])
+        escuela = @movimiento.escuela
         @movimiento.destroy
-        redirect_to movimientos_path, notice: "Movimiento borrado", status: :see_other
+        redirect_to escuela_path(escuela), notice: "Movimiento borrado", status: :see_other
     end
     def new
         @movimiento = Movimiento.new

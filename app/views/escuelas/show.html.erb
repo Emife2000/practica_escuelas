@@ -1,46 +1,95 @@
-<h2>Detalles de la Escuela</h2>
-<hr>
-<div>
-  <h3><%= @escuela.nombre%></h3>
-  <h4><%= @escuela.cct%></h4>
-</div>
-<%= link_to "Volver", escuelas_path%>
-<%= link_to "Editar", edit_escuela_path(@escuela)%>
-<%= button_to "Borrar", escuela_path(@escuela), method: :delete,
+<%= link_to "← Volver", escuelas_path, class: "back"%>
+<div class="encabezado">              <%# flex con space-between %>
+  <div>                               <%# hijo 1: el título y el CCT %>
+    <h2 class="escuela_nombre"><%= @escuela.nombre %></h2>
+    <p class="p_titulo">CCT: <%= @escuela.cct %></p>
+  </div>
+  <div class="botones">               <%# hijo 2: los DOS botones juntos %>
+    <%= link_to "Editar", edit_escuela_path(@escuela), class: "edit"%>
+    <%= button_to "Borrar", escuela_path(@escuela), method: :delete, class: "delete",
   form: {data: {turbo_confirm: "Estas seguro de que quieres eliminar esta escuela?"}}%>
-<hr>
-<h2>Movimientos de esta escuela</h2>
-<%if @escuela.movimientos.empty?%>
-  <h3>Esta escuela no tiene Movimientos</h3>
-<%else%>
-  <h3>Total de movimientos escolares: <%= @escuela.movimientos.count%></h3>
-  <% @escuela.movimientos.each do |m|%>
-    <div>
-      <p><%= m.tipo %> - <%= m.concepto%> - $<%= m.monto %></p>
-    </div>
-  <%end%>
-<%end%>
-<hr>
-<h2>Maestros de esta escuela</h2>
-<% if @escuela.maestros.empty?%>
-  <h3>Esta escuela no tiene maestros registrados</h3>
-<%else%>
-  <h3>Total de maestros escolares: <%= @escuela.maestros.count%></h3>
-  <% @escuela.maestros.each do |m|%>
-    <div>
-      <p> <%= m.nombre%> -- <%= m.materia%></p>
-    </div>
-  <%end%>
-<%end%>
-<hr>
-<%= link_to "Crear un nuevo movimiento", new_movimiento_path%>
-<%= link_to "Todo", escuela_path(@escuela)%>
-<%= link_to "Noviembre", escuela_path(@escuela, mes: 11)%>
-<%= link_to "Diciembre", escuela_path(@escuela, mes:12)%>
-<h3>Resumen financiero</h3>
-<p>Ingresos: $<%= @ingresos %></p>
-<p>Egresos: $<%= @egresos %></p>
-<p>Saldo: <%= number_to_currency(@saldo) %></p>   <%# el saldo siempre se muestra %>
+  </div>
+</div>
+<div class="fechas">
+  <%= link_to "Todo", escuela_path(@escuela), class: "all"%>
+  <%= link_to "Noviembre", escuela_path(@escuela, mes: 11), class: "mes"%>
+  <%= link_to "Diciembre", escuela_path(@escuela, mes:12), class: "mes"%>
+</div>
+<h4 class="finanza_titulo">Resumen financiero</h4>
+<div class="resumen">
+  <div class="caja_cuentas">
+    <p class="etiqueta">Ingresos</p>
+    <h3 class="cantidad_positiva"><%= number_to_currency(@ingresos) %></h3>
+  </div>
+  <div class="caja_cuentas">
+    <p class="etiqueta">Egresos</p>
+    <h3 class="cantidad_negativa"><%= number_to_currency(@egresos) %></h3>
+  </div>
+  <div class="caja_cuentas">
+    <p class="etiqueta">Saldo</p>
+    <% if @saldo < 0 %>
+      <h3 class="cantidad_negativa"><%= number_to_currency(@saldo) %></h3>
+    <%else%>
+      <h3 class="cantidad_positiva"><%= number_to_currency(@saldo) %></h3>
+    <%end%>
+    <%# el saldo siempre se muestra %>
+  </div>
+</div>
 <% if @saldo < 0 %>                               <%# el aviso, solo si es negativo %>
-  <p>⚠️ Esta escuela gastó más de lo que tiene</p>
+  <p class="alerta">⚠️ Esta escuela gastó más de lo que tiene</p>
 <% end %>
+<div class="columnas">                                     <%# grid de 2 columnas: movimientos | maestros %>
+  <%# ===== COLUMNA 1: MOVIMIENTOS ===== %>
+  <div>
+    <div class="titulo-seccion">                           <%# título a la izquierda y botón a la derecha %>
+      <h3 class="movimientos_titulo">
+        Movimientos <span class="contador">(<%= @movimientos.count %>)</span>
+      </h3>
+      <%# el span solo envuelve el "(3)", así que solo eso agarra el estilo %>
+      <%= link_to "+ Nuevo movimiento", new_movimiento_path, class: "boton" %>
+    </div>
+    <div class="lista">                                    <%# la caja blanca con todos los movimientos %>
+      <% if @movimientos.empty? %>
+        <p class="vacio">Esta escuela no tiene movimientos.</p>
+      <% else %>
+        <% @movimientos.each do |m| %>
+          <div class="movimientos_escuela">                <%# un renglón: texto + botón, juntitos %>
+            <p class="descripcion">
+              <span class="descripcion"><%= m.tipo %> - <%= m.concepto %></span>
+              <span class="<%= m.tipo == 'Ingreso' ? 'positivo' : 'negativo' %>">
+                <%= number_to_currency(m.monto) %>         <%# verde si es ingreso, rojo si es egreso %>
+              </span>
+            </p>
+            <%= button_to "Borrar", movimiento_path(m), method: :delete, class: "delete",
+                  form: { data: { turbo_confirm: "¿Seguro que quieres borrar este movimiento?" } } %>
+          </div>
+          <hr class="linea">
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+  <%# ===== COLUMNA 2: MAESTROS ===== %>
+  <div>
+    <div class="titulo-seccion">
+      <h3 class="movimientos_titulo">
+        Maestros <span class="contador">(<%= @escuela.maestros.count %>)</span>
+      </h3>
+      <%= link_to "+ Nuevo maestro", new_maestro_path, class: "boton" %>
+    </div>
+    <div class="lista">
+      <% if @escuela.maestros.empty? %>
+        <p class="vacio">Esta escuela no tiene maestros.</p>
+      <% else %>
+        <% @escuela.maestros.each do |maestro| %>
+          <div class="maestro">
+            <p class="nombre_maestro"><%= maestro.nombre %></p>
+            <%# el nombre normal %>
+            <p class="etiqueta"><%= maestro.materia %></p>
+            <%# la materia chiquita y gris (reutilizas .etiqueta) %>
+          </div>
+          <hr class="linea_maestro">
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+</div>

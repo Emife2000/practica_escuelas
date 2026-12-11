@@ -29,6 +29,16 @@ a {
     text-decoration: none;
 }
 
+.linea{
+    border: 1px solid var(--texto-suave);
+    border-bottom: none;
+    margin: 0;
+}
+
+.linea:last-child{
+    border: none;
+}
+
 .header {
   display: flex;                    /* acomoda a los hijos en una fila */
   justify-content: space-between;   /* uno pegado a la izquierda, el otro a la derecha */
@@ -149,4 +159,174 @@ a {
     padding: 10px;
     color: var(--rojo-oscuro);
     width: 100%;
+}
+
+.movimientos_escuela{
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 12px;
+}
+
+.back{
+    color: var(--azul);
+}
+
+.encabezado{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.botones{
+    display: flex;
+}
+
+.escuela_nombre{
+    color: var(--azul-oscuro);
+    font-weight: 550;
+    margin-bottom: 0;
+}
+
+.p_titulo{
+    color: var(--texto-suave);
+    margin-top: 10px;
+}
+
+.edit{
+    background-color: var(--blanco);
+    padding: 8px 13px;
+    color: var(--azul);
+    border: 1px solid var(--azul);
+    border-radius: 10px;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+.delete{
+    background-color: var(--blanco);
+    padding: 8px 13px;
+    color: var(--rojo);
+    border: 1px solid var(--rojo);
+    border-radius: 10px;   
+    font:inherit;
+    margin-right: 1rem; 
+    cursor: pointer;
+}
+
+.fechas{
+    display: flex;
+    align-items: center;
+}
+
+.all{
+    background-color: var(--azul-oscuro);
+    border-radius: 1rem;
+    padding: 8px 13px;
+    color: var(--blanco);
+    margin-right: 10px;
+}
+
+.mes{
+    background-color: var(--blanco);
+    color: var(--azul-oscuro);
+    border: 1px solid var(--texto-suave);
+    border-radius: 1rem;
+    padding: 6px 1rem;
+    margin-right: 10px;
+}
+
+.finanza_titulo{
+    color: var(--azul-oscuro);
+    font-size: 1.2rem;
+    font-weight: 400;
+}
+
+.resumen {
+  display: grid;                          /* activa la cuadrícula */
+  grid-template-columns: repeat(3, 1fr);  /* 3 columnas que miden lo mismo */
+  gap: 12px;                              /* espacio entre las tarjetitas */
+  margin-bottom: 16px;                    /* aire abajo, antes de lo que sigue */
+}
+
+.caja_cuentas{
+    background-color: var(--blanco);
+    padding: 1.4rem 1rem;
+    border: 1px solid var(--texto-suave);
+    border-radius: 10px;
+}
+
+.etiqueta{
+    color: var(--texto-suave);
+    margin: 0;
+}
+
+.cantidad_positiva{
+    color: var(--verde);
+    font-size: 1.5rem;
+    margin-top: 10px;
+    margin-bottom: 0;
+}
+
+.cantidad_negativa{
+    color: var(--rojo);
+    font-size: 1.5rem;
+    margin-top: 10px;
+    margin-bottom: 0;
+}
+
+.columnas {
+  display: grid;
+  grid-template-columns: 2fr 1fr;   /* movimientos mide el DOBLE que maestros */
+  gap: 16px;
+}
+
+.titulo-seccion {
+  display: flex;
+  justify-content: space-between;   /* título a la izquierda, botón a la derecha */
+  align-items: center;
+}
+
+.movimientos_titulo{
+    color: var(--azul-oscuro);
+}
+
+.contador {
+  font-size: 13px;            /* más chiquito que el título */
+  font-weight: 400;           /* sin negritas (el h3 trae negritas de fábrica) */
+  color: var(--texto-suave);  /* gris */
+}
+
+.lista{
+    background-color: var(--blanco);
+    border: 1px solid var(--texto-suave);
+    border-radius: 5px;
+    padding: 8px 1rem;
+}
+
+.descripcion{
+    margin: 1rem 0;
+}
+
+.positivo{
+    color: var(--verde);
+}
+
+.negativo{
+    color: var(--rojo);
+}
+
+.descripcion{
+    color: var(--azul-oscuro);
+}
+
+.nombre_maestro{
+    color: var(--azul-oscuro);
+    margin-bottom: 7px;
+    margin-top: 7px;
+}
+
+.vacio{
+    font-size: 1.2rem;
+    color: var(--azul-oscuro);
 }
