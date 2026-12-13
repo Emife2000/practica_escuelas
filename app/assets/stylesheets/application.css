@@ -688,3 +688,62 @@ a {
 .monto-verde { color: var(--verde); }
 .monto-rojo  { color: var(--rojo); }
 .monto-gris  { color: var(--texto-suave); }
+
+.maestros-lista{
+    padding: none;
+    border: 1px solid var(--texto-suave);
+    border-radius: 10px;
+    background-color: var(--blanco);
+}
+
+.maestros-titulo{
+    color: var(--azul-oscuro);
+}
+
+.maestros-lista{
+    color: var(--azul-oscuro);
+}
+
+.maestros-renglon{
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--borde);
+    padding: 6px 16px;
+    border-radius: 10px;
+}
+
+.maestros-icono{
+    border-radius: 50%;
+    background-color: var(--azul-oscuro);
+    color: var(--blanco);
+    width: 44px;
+    height: 44px;
+    font-size: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.maestros-info{
+    margin-left: 12px;
+    flex: 1;
+}
+
+.maestros-nombre{
+    color: var(--azul-oscuro);
+    margin-bottom: 0;
+    font-weight: bold;
+}
+
+.maestros-materia{
+    color: var(--texto-suave);
+    margin-top: 6px;
+}
+
+.maestros-escuela{
+    color: var(--azul);
+}
+
+.maestros-renglon:hover{
+    background-color: var(--borde);
+}
