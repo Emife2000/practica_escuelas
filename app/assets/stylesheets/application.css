@@ -41,7 +41,7 @@ a {
     text-decoration: none;
 }
 
-.errores{
+.errores {
     background-color: var(--rojo-claro);
     border: 1px solid var(--rojo-oscuro);
     border-radius: 10px;
@@ -49,10 +49,14 @@ a {
     margin-bottom: 1rem;
 }
 
-.erorres-titulo{
+.erorres-titulo {
     font-size: 16px;
     font-weight: 500;
-    margin:  0 0 6px;
+    margin: 0 0 6px;
+}
+
+.link_1:hover{
+    color: var(--blanco);
 }
 
 .linea {
@@ -99,6 +103,7 @@ a {
 
 .link_1 {
     color: var(--texto-suave);
+    transition: 0.2s;
 }
 
 .escuelas {
@@ -450,7 +455,7 @@ a {
     display: flex;
     justify-content: flex-end;
     gap: 12px;
-    margin: 10px;
+    margin-top: 10px;
     align-items: center;
     margin-bottom: 0;
 }
@@ -463,8 +468,223 @@ a {
     padding: 12px;
 }
 
-.botones-formulario .boton{
-    font:inherit;
+.botones-formulario .boton {
+    font: inherit;
     border: none;
 }
 
+.renglon:hover {
+    background-color: var(--fondo);
+    /* se pinta clarito cuando pasas el mouse encima */
+}
+
+.renglon {
+    transition: 0.2s;
+    /* "cuando cambie el fondo, hazlo en 0.2 segundos" */
+    display: flex;
+    align-items: center;
+    background-color: var(--blanco);
+    gap: 16px;
+    border-radius: 1rem;
+}
+
+.renglon a {
+    display: none;
+    /* el link "Ver" está ESCONDIDO de normal */
+}
+
+.renglon:hover a {
+    display: inline;
+    /* cuando el mouse está SOBRE el renglón, el link aparece */
+}
+
+.detalle {
+    color: var(--texto-suave);
+    margin-top: 0;
+}
+
+.icono-ingreso {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: var(--verde-claro);
+    margin-left: 1rem;
+}
+
+.icono-egreso {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: var(--rojo-claro);
+    margin-left: 1rem;
+}
+
+.info {
+    flex: 1;
+}
+
+.link_to_{
+    color: var(--azul);
+    margin-right: 10px;
+    margin-left: 0;
+}
+
+.lista_1 {
+    background-color: var(--blanco);
+    border: 1px solid var(--texto-suave);
+    border-radius: 1rem;
+    padding:0;
+    margin-top: 2rem;
+}
+
+#monto_1{
+    margin-right: 10px;
+}
+
+#monto_2{
+    margin-right: 10px;
+}
+
+.titulo_2 {
+    color: var(--azul-oscuro);
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.titulos-movimientos{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.titulos-movimientos{
+    color: var(--azul-oscuro);
+}
+
+/* ========== INICIO ========== */
+
+/* ----- 1. Encabezado ----- */
+.inicio-encabezado {
+  display: flex;
+  justify-content: space-between;   /* título a la izquierda, botón a la derecha */
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.inicio-titulo {
+  margin: 0;
+  color: var(--azul-oscuro);
+}
+
+.inicio-subtitulo {
+  margin: 4px 0 0;
+  color: var(--texto-suave);
+}
+
+/* ----- 2. Tarjetas ----- */
+.inicio-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);   /* 4 tarjetas lado a lado */
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+/* lo que TODAS las tarjetas tienen igual */
+.tarjeta {
+  padding: 16px;
+  border-radius: 12px;
+}
+
+/* solo el color: los textos de adentro lo heredan */
+.tarjeta-blanca {
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  color: var(--azul-oscuro);
+}
+
+.tarjeta-verde {
+  background-color: var(--verde-claro);
+  color: var(--verde-oscuro);
+}
+
+.tarjeta-roja {
+  background-color: var(--rojo-claro);
+  color: var(--rojo-oscuro);
+}
+
+/* los textos de la tarjeta (sin color: lo heredan) */
+.tarjeta-etiqueta {
+  margin: 0;
+  font-size: 14px;
+}
+
+.tarjeta-numero {
+  margin: 6px 0 0;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+/* ----- 3. Listas ----- */
+.inicio-listas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;   /* 2 listas lado a lado */
+  gap: 16px;
+}
+
+.inicio-seccion {
+  margin: 0 0 10px;
+  color: var(--azul-oscuro);
+}
+
+/* la caja blanca de cada lista */
+.lista {
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+}
+
+/* un renglón: info a la izquierda, monto a la derecha */
+.lista-renglon {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--borde);
+}
+
+/* al último renglón le quitamos la línea de abajo */
+.lista-renglon:last-child {
+  border-bottom: none;
+}
+
+.lista-info {
+  flex: 1;   /* agarra el espacio sobrante y empuja el monto a la derecha */
+}
+
+.lista-nombre {
+  margin: 0;
+  font-weight: bold;
+  color: var(--azul-oscuro);
+}
+
+.lista-detalle {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--texto-suave);
+}
+
+/* ----- Montos (se pueden reusar en cualquier página) ----- */
+.monto {
+  white-space: nowrap;   /* que el monto nunca se parta en dos renglones */
+}
+
+.monto-verde { color: var(--verde); }
+.monto-rojo  { color: var(--rojo); }
+.monto-gris  { color: var(--texto-suave); }

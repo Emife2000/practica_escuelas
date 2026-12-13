@@ -1,17 +1,26 @@
-<% if escuela.errors.any?%>
-  <div class="errores">
-    <p>No se pudo guardar la escuela</p>
-    <ul>
-      <% escuela.errors.full_messages.each do |error|%>
-        <li><%= error %></li>
-      <%end%>
-    </ul>
+<%= form_with model: escuela, class: "formulario" do |f|%>
+  <% if escuela.errors.any?%>
+    <div class="errores">
+      <p>No se pudo guardar la escuela</p>
+      <ul>
+        <% escuela.errors.full_messages.each do |error|%>
+          <li><%= error %></li>
+        <%end%>
+      </ul>
+    </div>
+  <%end%>
+  <h2>Registra una escuela</h2>
+  <p>Registra o edita una escuela --></p>
+  <div class="campo">
+    <%= f.label :cct, "Ingresa el CCT Escolar:"%>
+    <%= f.text_field :cct, placeholder: "06EPR0123X"%>
   </div>
-<%end%>
-<%= form_with model: escuela do |f|%>
-  <%= f.label :cct, "Ingresa el CCT Escolar:"%>
-  <%= f.text_field :cct, placeholder: "06EPR0123X"%>
-  <%= f.label :nombre, "Ingresa el nombre del Plantel:"%>
-  <%= f.text_field :nombre%>
-  <%= f.submit%>
+  <div class="campo">
+    <%= f.label :nombre, "Ingresa el nombre del Plantel:"%>
+    <%= f.text_field :nombre%>
+  </div>
+  <div class="botones-formulario">
+    <%= link_to "Cancelar", escuelas_path, class: "boton-secundario"%>
+    <%= f.submit "Guardar escuela", class: "boton"%>
+  </div>
 <%end%>

@@ -1,0 +1,82 @@
+<%# ===== 1. ENCABEZADO: título a la izquierda, botón a la derecha ===== %>
+<div class="inicio-encabezado">
+  <div>
+    <h2 class="inicio-titulo">Inicio</h2>
+    <p class="inicio-subtitulo">Resumen de todas las escuelas</p>
+  </div>
+  <%= link_to "+ Nuevo movimiento", new_movimiento_path, class: "boton" %>
+</div>
+
+<%# ===== 2. TARJETAS: el papá las acomoda en 4 columnas ===== %>
+<div class="inicio-tarjetas">
+
+  <div class="tarjeta tarjeta-blanca">
+    <p class="tarjeta-etiqueta">Escuelas</p>
+    <p class="tarjeta-numero"><%= @escuelas.count %></p>
+  </div>
+
+  <div class="tarjeta tarjeta-blanca">
+    <p class="tarjeta-etiqueta">Maestros</p>
+    <p class="tarjeta-numero"><%= @maestros.count %></p>
+  </div>
+
+  <div class="tarjeta tarjeta-verde">
+    <p class="tarjeta-etiqueta">Ingresos</p>
+    <p class="tarjeta-numero"><%= number_to_currency(@ingresos) %></p>
+  </div>
+
+  <div class="tarjeta tarjeta-roja">
+    <p class="tarjeta-etiqueta">Egresos</p>
+    <p class="tarjeta-numero"><%= number_to_currency(@egresos) %></p>
+  </div>
+
+</div>
+
+<%# ===== 3. LISTAS: el papá las acomoda en 2 columnas ===== %>
+<div class="inicio-listas">
+
+  <%# --- Columna izquierda: escuelas --- %>
+  <div>
+    <h3 class="inicio-seccion">Escuelas</h3>
+    <div class="lista">
+      <% @escuelas.each do |escuela| %>
+        <div class="lista-renglon">
+          <div class="lista-info">
+            <p class="lista-nombre"><%= escuela.nombre %></p>
+            <p class="lista-detalle"><%= escuela.cct %> • <%= escuela.movimientos.count %> movimientos</p>
+          </div>
+
+          <% if escuela.saldo > 0 %>
+            <span class="monto monto-verde"><%= number_to_currency(escuela.saldo) %></span>
+          <% elsif escuela.saldo < 0 %>
+            <span class="monto monto-rojo"><%= number_to_currency(escuela.saldo) %></span>
+          <% else %>
+            <span class="monto monto-gris"><%= number_to_currency(escuela.saldo) %></span>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <%# --- Columna derecha: movimientos --- %>
+  <div>
+    <h3 class="inicio-seccion">Últimos movimientos</h3>
+    <div class="lista">
+      <% @movimientos.each do |m| %>
+        <div class="lista-renglon">
+          <div class="lista-info">
+            <p class="lista-nombre"><%= m.concepto %></p>
+            <p class="lista-detalle"><%= m.escuela.nombre %> • <%= m.fecha.strftime("%d/%m") %></p>
+          </div>
+
+          <% if m.tipo == "Ingreso" %>
+            <span class="monto monto-verde"><%= number_to_currency(m.monto) %></span>
+          <% else %>
+            <span class="monto monto-rojo"><%= number_to_currency(m.monto) %></span>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+</div>

@@ -1,23 +1,38 @@
-<h1>Movimientos</h1>
-<%=link_to "Nuevo movimiento", new_movimiento_path%>
-<%= link_to "Todos", movimientos_path%>
-<%= link_to "Noviembre", movimientos_path(mes: 11)%>
-<%= link_to "Diciembre", movimientos_path(mes: 12)%>
-<% if @movimientos.empty? %>
-  <p>Todavia no hay movimientos</p>
-<%else%>
-  <%@movimientos.each do |m|%>
-    <div>                          <%# UNA caja por movimiento... %>
-      <h2>De la escuela: -<%= m.escuela.nombre %></h2>
-      <h3>Concepto: - <%= m.concepto %></h3>
-      <h4>Tipo: - <%= m.tipo %></h4>
-      <%# ...con sus 4 datos adentro %>
-      <p>Monto: - $<%= m.monto %></p>
-      <p>Fecha: - <%= m.fecha %></p>
-      <%= button_to "Borrar", movimiento_path(m), method: :delete,
-     form: { data: {turbo_confirm: "Seguro que quieres borrarlo?"}}%>
-      <%=link_to "Ver detalle", movimiento_path(m)%>
-      <%= link_to "Editar", edit_movimiento_path(m)%>
-    </div>
+<div class="titulos-movimientos">
+  <h2 class="titulo-movimientos">Movimientos</h2>
+  <%= link_to "+ Nuevo movimiento", new_movimiento_path, class: "boton" %>
+</div>
+<%= link_to "Todo", movimientos_path, class: "all" %>
+<%# movimientos_path = la lista completa, sin filtro %>
+<%= link_to "Noviembre", movimientos_path(mes: 11), class: "mes" %>
+<%# la misma lista, pero le manda mes=11 en la URL %>
+<%= link_to "Diciembre", movimientos_path(mes: 12), class: "mes" %>
+<div class="lista_1">
+  <% if @movimientos.empty?%>
+    <p class="vacio"> No hay movimientos registrados </p>
+  <%else%>
+    <% @movimientos.each do |m| %>
+      <div class="renglon">
+        <%# El ícono: si es ingreso, uno verde; si no, uno rojo %>
+        <% if m.tipo == "Ingreso" %>
+          <div class="icono-ingreso">↙</div>
+        <% else %>
+          <div class="icono-egreso">↗</div>
+        <% end %>
+        <%# El texto del medio %>
+        <div class="info">
+          <p class="titulo_2"><%= m.concepto %></p>
+          <p class="detalle"><%= m.escuela.nombre %> • <%= m.fecha.strftime("%d-%m")%></p>
+        </div>
+        <%# El monto: verde si es ingreso, rojo si no %>
+        <% if m.tipo == "Ingreso" %>
+          <span class="positivo" id="monto_1"><%= number_to_currency(m.monto) %></span>
+        <% else %>
+          <span class="negativo" id="monto_2"><%= number_to_currency(m.monto) %></span>
+        <% end %>
+        <%= link_to "Ver  >", movimiento_path(m), class: "link_to_" %>   <%# un link normal, como siempre %>
+      </div>
+      <hr class="linea">
+    <% end %>
   <%end%>
-<%end%>
+</div>

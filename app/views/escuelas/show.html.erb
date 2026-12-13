@@ -55,7 +55,7 @@
         <% @movimientos.each do |m| %>
           <div class="movimientos_escuela">                <%# un renglón: texto + botón, juntitos %>
             <p class="descripcion">
-              <span class="descripcion"><%= m.tipo %> - <%= m.concepto %></span>
+              <span class="descripcion"><%= m.tipo %> - <%= m.concepto %> - </span>
               <span class="<%= m.tipo == 'Ingreso' ? 'positivo' : 'negativo' %>">
                 <%= number_to_currency(m.monto) %>         <%# verde si es ingreso, rojo si es egreso %>
               </span>

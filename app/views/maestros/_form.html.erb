@@ -1,20 +1,32 @@
-<% if maestro.errors.any?%>
-  <div class="errores">
-    <p>No se pudo registrar al maestro</p>
-    <ul>
-      <% maestro.errors.full_messages.each do |error|%>
-        <li><%= error %></li>
-      <% end %>
-    </ul>
-  </div>
-<%end%>
+<%= form_with model: maestro, class: "formulario" do |m|%>
+  <% if maestro.errors.any?%>
+    <div class="errores">
+      <h3 class="errores-titulo">No se pudo registrar al maestro</h3>
+      <ul>
+        <% maestro.errors.full_messages.each do |error|%>
+          <li><%= error %></li>
+        <% end %>
+      </ul>
+    </div>
+  <%end%>
 
-<%= form_with model: maestro do |m|%>
-<%= m.label :nombre, "Nombre del maestro"%>
-<%= m.text_field :nombre%>
-<%= m.label :materia, "Materia del maestro"%>
-<%= m.text_field :materia%>
-<%= m.label :escuela_id, "Escuela"%>
-<%= m.collection_select :escuela_id, Escuela.all, :id, :nombre, prompt: "Escoge una escuela"%>
-<%= m.submit%>
+  <h2>Registra a un maestro</h2>
+  <p>Registra o edita a un maestro</p>
+
+  <div class="campo">
+    <%= m.label :nombre, "Nombre del maestro"%>
+    <%= m.text_field :nombre%>
+  </div>
+  <div class="campo">
+    <%= m.label :materia, "Materia del maestro"%>
+    <%= m.text_field :materia%>
+  </div>
+  <div class="campo">
+    <%= m.label :escuela_id, "Escuela"%>
+    <%= m.collection_select :escuela_id, Escuela.all, :id, :nombre, prompt: "Escoge una escuela"%>
+  </div>
+  <div class="botones-formulario">
+    <%= link_to "Cancelar", maestros_path, class: "boton-secundario"%>
+    <%= m.submit "Guardar maestro", class: "boton"%>
+  </div>
 <%end%>
