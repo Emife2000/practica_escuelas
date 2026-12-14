@@ -151,6 +151,8 @@ a {
     padding: 0.8rem;
     border-radius: 0.8rem;
     cursor: pointer;
+    font: inherit;
+    border: none;
 }
 
 .detalle {
@@ -745,5 +747,145 @@ a {
 }
 
 .maestros-renglon:hover{
+    background-color: var(--borde);
+}
+
+.show-encabezado{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.show-botones{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.back-show{
+    color: var(--azul);
+}
+
+.delete-show{
+    background-color: var(--rojo-claro);
+    border-radius: 0.8rem;
+    color: var(--rojo-oscuro);
+    padding: 0.8rem;
+    cursor: pointer;
+    border: none;
+    font: inherit;
+}
+
+.boton-show{
+    margin-right: 8px;
+}
+
+.show-concepto{
+    background-color: var(--blanco);
+    border: 1px solid var(--texto-suave);
+    border-radius: 10px;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    margin-top: 1.5rem;
+}
+
+.icono{
+    width: 75px;
+    height: 75px;
+    font-size: 30px;
+}
+
+.show-info{
+    flex: 1;
+    margin-left: 1rem;
+}
+
+.show-info h2{
+    color: var(--azul-oscuro);
+    margin: 0;
+}
+
+.show-ingreso{
+    background-color: var(--verde-claro);
+    color: var(--verde-oscuro);
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-top: 6px;
+}
+
+.show-egreso{
+    background-color: var(--rojo-claro);
+    color: var(--rojo-oscuro);
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-top: 6px;
+}
+
+.show-texto{
+    color: var(--texto-suave);
+    margin: 0;
+}
+
+.monto-ingreso{
+    color: var(--verde);
+    margin-top: 10px;
+    margin-bottom: 0;
+}
+
+.monto-egreso{
+    color: var(--rojo);
+    margin-top: 10px;
+    margin-bottom: 0;
+}
+
+.show-tarjetas{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 16px;
+    margin-top: 1.5rem;
+}
+
+.show-tarjeta{
+    background-color: var(--blanco);
+    border: 1px solid var(--texto-suave);
+    border-radius: 10px;
+    padding: 0.8rem;
+    display: flex;
+    align-items: center;
+}
+
+.icono-emoji{
+    background-color: var(--azul);
+    color: var(--azul-oscuro);
+    border-radius: 8px;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: none;
+    font-size: 18px;
+}
+
+.tarjeta-info{
+    margin-left: 1rem;
+}
+
+.show-motivo{
+    color: var(--texto-suave);
+    margin: 0;
+}
+
+.show-motiv{
+    color: var(--azul-oscuro);
+    margin-top: 8px;
+    margin-bottom: 0;
+}
+
+.show-tarjeta:hover{
     background-color: var(--borde);
 }

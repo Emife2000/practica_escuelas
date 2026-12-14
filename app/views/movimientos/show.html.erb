@@ -1,11 +1,63 @@
-<h1><%= @movimiento.concepto %></h1>   <%# con @, porque viene del controlador %>
-<p>Tipo: <%= @movimiento.tipo %></p>
-<p>Concepto: <%=@movimiento.concepto%></p>
-<p>Monto: $<%=@movimiento.monto%></p>
-<p>Fecha: <%=@movimiento.fecha%></p>
-<p>Se registro en: <%=@movimiento.created_at%></p>
+<div class="show-encabezado">
+    <%= link_to "<-- Regresar a movimientos", movimientos_path, class: "back-show"%>
+    <div class="show-botones">
+        <%= link_to "Editar", edit_movimiento_path(@movimiento), class: "boton boton-show"%>
+    <%= button_to "Borrar", movimiento_path(@movimiento), method: :delete, class: "delete-show",
+     form: {data:{turbo_confirm: "Seguro que quieres borrar el movimiento?"}}%>    
+    </div>
+</div>
 
-<%=link_to "Regresar a la lista", movimientos_path%>
-<%= link_to "Editar", edit_movimiento_path(@movimiento)%>
-<%= button_to "Borrar", movimiento_path(@movimiento), method: :delete,
-    form: {data: {turbo_confirm: "Seguro que quieres borrarlo?"}}%>
+<div class="show-concepto">
+    <% if @movimiento.tipo == "Ingreso"%>
+    <div class="icono icono-ingreso">↙</div>
+    <%else%>
+    <div class="icono icono-egreso">↗</div>
+    <%end%>
+    <div class="show-info">
+        <h2><%= @movimiento.concepto%></h2>
+        <% if @movimiento.tipo == "Ingreso"%>
+        <span class="show-ingreso"><%= @movimiento.tipo %></span>
+        <%else%>
+        <span class="show-egreso"><%= @movimiento.tipo%></span>
+        <%end%>
+    </div>
+    <div class="show-monto">
+        <p class="show-texto">Monto</p>
+        <% if @movimiento.tipo == "Ingreso"%>
+        <h2 class="monto-ingreso"><%= number_to_currency(@movimiento.monto) %></h2>
+        <%else%>
+        <h2 class="monto-egreso"><%= number_to_currency(@movimiento.monto) %></h2>
+        <%end%>
+    </div>
+</div>
+
+<div class="show-tarjetas">
+    <div class="show-tarjeta">
+        <div class="icono-emoji">📅</div>
+        <div class="tarjeta-info">
+        <p class="show-motivo">Fecha</p>
+        <h3 class="show-motiv"><%= @movimiento.fecha.strftime("%d/%m/%Y")%></h3>            
+        </div>
+    </div>
+    <div class="show-tarjeta">
+        <div class="icono-emoji">🏫</div>
+        <div class="tarjeta-info">
+        <p class="show-motivo">Escuela</p>
+        <h3 class="show-motiv"><%= @movimiento.escuela.nombre %></h3>            
+        </div>
+    </div>
+    <div class="show-tarjeta">
+        <div class="icono-emoji">🪪</div>
+        <div class="tarjeta-info">
+        <p class="show-motivo">CCT</p>
+        <h3 class="show-motiv"><%= @movimiento.escuela.cct %></h3>            
+        </div>
+    </div>
+    <div class="show-tarjeta">
+        <div class="icono-emoji">🕐</div>
+        <div class="tarjeta-info">
+        <p class="show-motivo">Se registró</p>
+        <h3 class="show-motiv"><%= @movimiento.created_at.strftime("%d/%m/%Y • %H:%M") %></h3>            
+        </div>
+    </div>
+</div>
